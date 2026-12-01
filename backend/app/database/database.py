@@ -1,0 +1,30 @@
+from sqlalchemy import create_engine
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
+
+from app.core.config import settings
+
+class Base(DeclarativeBase):
+    pass
+
+engine = create_engine(
+    settings.DATABASE_URL,
+    connect_args={"check_same_thread" : False}
+)
+
+sessionLocal = sessionmaker(
+    bind=engine,
+    autoflush=False,
+    autocomit=False
+)
+
+def get_db():
+    db=sessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+def create_tables():
+    from app.database import models
+
+    Base.metadata.create_all(bind=engine)

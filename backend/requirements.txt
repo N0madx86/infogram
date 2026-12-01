@@ -1,0 +1,27 @@
+# API
+fastapi
+uvicorn[standard]
+
+# Configuration
+python-dotenv
+pydantic-settings
+
+# Data ingestion
+feedparser
+requests
+beautifulsoup4
+
+# Database
+sqlalchemy
+
+# Scheduling
+apscheduler>=3.10,<4
+
+# Embeddings and clustering
+sentence-transformers
+scikit-learn
+
+# NLP models and training
+torch
+transformers
+datasets
