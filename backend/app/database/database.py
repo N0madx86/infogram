@@ -14,7 +14,7 @@ engine = create_engine(
 sessionLocal = sessionmaker(
     bind=engine,
     autoflush=False,
-    autocomit=False
+    autocommit=False
 )
 
 def get_db():
