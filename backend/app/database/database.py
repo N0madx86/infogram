@@ -11,14 +11,14 @@ engine = create_engine(
     connect_args={"check_same_thread" : False}
 )
 
-sessionLocal = sessionmaker(
+SessionLocal = sessionmaker(
     bind=engine,
     autoflush=False,
     autocommit=False
 )
 
 def get_db():
-    db=sessionLocal()
+    db = SessionLocal()
     try:
         yield db
     finally:
